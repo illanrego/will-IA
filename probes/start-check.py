@@ -19,7 +19,7 @@ import termios
 import time
 
 WILLIA = pathlib.Path.home() / ".local/bin/willia"
-ROOT = pathlib.Path.home() / ".willia"
+ROOT = pathlib.Path(os.environ.get("WILLIA_CHECK_ROOT") or (pathlib.Path.home() / ".willia"))
 ROWS, COLS = 34, 120
 ALT_ON, ALT_OFF = b"\x1b[?1049h", b"\x1b[?1049l"
 SYNC_ON, CURSOR_SHOW = b"\x1b[?2026h", b"\x1b[?25h"
